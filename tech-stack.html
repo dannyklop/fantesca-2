@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tech Stack — Fantesca 2.0</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo"><a href="index.html"><img src="https://cdn.prod.website-files.com/6451b384588f2815ea7ae825/695ec09243ed1838771c9cff_FEW_Primary_2024_Horizontal_Lockup.png" alt="Fantesca"></a></div>
+    <div class="badge">Confidential &mdash; Internal Review</div>
+  </div>
+</div>
+
+<div class="content">
+  <a href="index.html" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to Overview
+  </a>
+
+  <div class="pillar-label">Pillar 3</div>
+  <h1 class="page-title">The Tech<br>Stack</h1>
+  <p class="page-intro">Every system exists to eliminate manual busywork, surface the right information at the right time, and ensure no member falls through the cracks. A 6-person team operating like 20.</p>
+
+  <div class="callout-dark">
+    <p><span class="hl">Our position on AI:</span> AI is best leveraged behind the scenes. It powers the data, the predictions, and the automation. The guest never sees it. They see a host who remembers their name, a winemaker who knows what they like, and a team that seems to anticipate their needs. That's not AI. That's <strong>hospitality, amplified.</strong></p>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Platform Overview</h3>
+
+  <table>
+    <tr><th>System</th><th>Purpose</th><th>Status</th></tr>
+    <tr><td><strong>Fantesca CRM</strong></td><td>Sales intelligence platform. Smart lists, lead scoring, outreach tracking, consumption predictions, follow-up reminders, team leaderboard. Powers Surprise &amp; Delight and telesales.</td><td><span class="tag tag-building">In Dev</span></td></tr>
+    <tr><td><strong>Reservation Platform</strong></td><td>Reimagined booking experience. Branded, integrated with CRM for guest prep briefs and post-visit automation.</td><td><span class="tag tag-building">In Dev</span></td></tr>
+    <tr><td><strong>Commerce7</strong></td><td>E-commerce, club management, order processing. Product catalog cleanup underway (159 wines, 200 total products). API feeds the CRM.</td><td><span class="tag tag-live">Live</span></td></tr>
+    <tr><td><strong>Webflow</strong></td><td>Website platform. Ongoing redesign for Fantesca 2.0 brand identity. Mobile, wine pages, membership landing pages.</td><td><span class="tag tag-live">Live</span></td></tr>
+    <tr><td><strong>Klaviyo / Brevo</strong></td><td>Email marketing. Campaign templates, club release emails, re-engagement flows. Evaluating Klaviyo to Brevo migration.</td><td><span class="tag tag-live">Live</span></td></tr>
+    <tr><td><strong>Profound</strong></td><td>AI search visibility (GEO). Tracks Fantesca across ChatGPT, Perplexity, Google AI Overviews, Copilot.</td><td><span class="tag tag-building">New</span></td></tr>
+  </table>
+
+  <div class="divider"></div>
+
+  <h3>Fantesca CRM — Deep Dive</h3>
+
+  <p>Custom-built on Next.js + Supabase, hosted on Vercel with Google OAuth. Syncs daily with Commerce7 and Klaviyo, with weekly Tock CSV imports for visit data.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+    <div>
+      <img src="images/crm-dashboard.png" alt="CRM Dashboard — Smart lists, leaderboard, follow-ups" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+      <p style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">Dashboard — Smart lists, team leaderboard, follow-ups due</p>
+    </div>
+    <div>
+      <img src="images/crm-contacts.png" alt="CRM Contacts — Filterable list with lead scores and outreach tracking" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+      <p style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">Contacts — Filters, customizable columns, outreach dots, quick actions</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2>For the Sales Team</h2>
+      <ul>
+        <li><strong>Smart lists</strong> that auto-surface "who to call today"</li>
+        <li><strong>Lead scoring</strong> based on LTV, recency, email engagement</li>
+        <li><strong>Consumption timer</strong> &mdash; "likely running low"</li>
+        <li><strong>One-click</strong> call, text, email from any contact</li>
+        <li><strong>Outreach logging</strong> with follow-up scheduling</li>
+        <li><strong>Revenue attribution</strong> per team member</li>
+      </ul>
+    </div>
+    <div>
+      <h2>For Management</h2>
+      <ul>
+        <li><strong>Team leaderboard</strong> (calls, conversions, revenue)</li>
+        <li><strong>Surprise &amp; Delight triggers</strong> auto-surfaced</li>
+        <li><strong>Guest prep briefs</strong> for tasting room hosts</li>
+        <li><strong>Club release auditing</strong> (pre-processing checks)</li>
+        <li><strong>Inventory allocation</strong> visibility</li>
+        <li><strong>Weekly digest emails</strong> per team member</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Automation Pipeline</h3>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Post-Visit Follow-Up</h4>
+      <p><strong>Trigger:</strong> Tock reservation marked complete.<br><strong>Action:</strong> Personalized thank-you email within 24 hours + club join prompt for non-members.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Guest Prep Brief</h4>
+      <p><strong>Trigger:</strong> Daily at 6 AM, pull today's Tock reservations.<br><strong>Action:</strong> Cross-reference C7 for member status, purchase history, notes. Generate one-page brief per guest.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Club Release Audit</h4>
+      <p><strong>Trigger:</strong> 7 days before any club processing date.<br><strong>Action:</strong> Flag allocation mismatches, expired cards, questionable holds. Prevent the Spring 2026 issues.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Consumption Reorder</h4>
+      <p><strong>Trigger:</strong> CRM estimates bottles nearing zero.<br><strong>Action:</strong> Surface in "Primed to Reorder" list + optional email suggestion.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Review Monitoring</h4>
+      <p><strong>Trigger:</strong> Daily scan of Vivino, CellarTracker, Google.<br><strong>Action:</strong> Surface new reviews for team response. Track sentiment over time.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Content Calendar</h4>
+      <p><strong>Trigger:</strong> Release schedule milestones.<br><strong>Action:</strong> Auto-generate content tasks tied to upcoming releases, events, and campaigns.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Additional Systems</h3>
+
+  <h3>Reservation Platform</h3>
+
+  <p>A branded booking experience replacing the current Tock workflow. Integrated with the CRM for guest prep briefs and post-visit follow-up automation.</p>
+
+  <div class="img-placeholder">Reservation platform wireframe — in development. Screenshots coming soon.</div>
+
+  <div class="divider"></div>
+
+  <h3>Supporting Systems</h3>
+
+  <h2>Commerce7 Product Cleanup</h2>
+  <p>The C7 product catalog (200 products, 159 wines) has significant gaps. Winemaker Notes are missing on 91 of 94 web-available wines. Teasers, harvest dates, bottling dates, and UPC codes are similarly incomplete. A systematic cleanup is underway to ensure every product page tells the full story.</p>
+
+  <h2>Webflow Website Redesign</h2>
+  <p>The website is being redesigned to match the Fantesca 2.0 identity &mdash; updated typography, photography, wine pages, and a membership landing experience that converts visitors into members. Mobile experience is a priority given that 60%+ of wine consumers browse on phones.</p>
+
+  <h2>Profound — AI Search Visibility</h2>
+  <p>Fantesca has onboarded Profound (tryprofound.com) to track brand visibility across AI search platforms. As consumers increasingly discover wineries through ChatGPT, Perplexity, and Google AI Overviews, monitoring and optimizing Fantesca's presence in these answers is a competitive necessity.</p>
+
+  <div class="callout-dark">
+    <p><strong>The vision:</strong> When someone asks an AI "What are the best wineries on Spring Mountain?" or "Where should I do a private tasting in Napa?" &mdash; Fantesca should be in that answer. <span class="hl">Profound ensures we're tracking whether it is, and gives us the tools to influence it.</span></p>
+  </div>
+</div>
+
+
+  <div class="chapter-nav">
+    <a href="surprise-delight.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <div><span class="chapter-label">Pillar 2</span><span class="chapter-title">Surprise & Delight</span></div>
+    </a>
+    <a href="wine-portfolio.html" style="text-align: right;">
+      <div><span class="chapter-label">Pillar 4</span><span class="chapter-title">Expanded Wine Portfolio</span></div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; 2026 Fantesca Estate &amp; Winery. Confidential &mdash; Do not distribute externally.
+</div>
+
+</body>
+</html>
